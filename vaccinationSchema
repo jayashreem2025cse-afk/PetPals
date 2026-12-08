@@ -1,0 +1,31 @@
+const mongoose = require('mongoose');
+
+let vaccinationSchema = mongoose.Schema({
+  ownerEmail: {
+    type: String,
+    required: [true, 'owner email is required']
+  },
+  petId: {
+    type: String,
+    required: [true, 'pet ID is required']
+  },
+  vaccineName: {
+    type: String,
+    required: [true, 'vaccine name is required']
+  },
+  dateGiven: {
+    type: Date,
+    required: [true, 'date given is required']
+  },
+  nextDueDate: {
+    type: Date,
+    required: [true, 'next due date is required']
+  },
+  notes: {
+    type: String
+  }
+}, { timestamps: true });
+
+let vaccinationModel = mongoose.model('vaccinations', vaccinationSchema);
+
+module.exports = vaccinationModel;

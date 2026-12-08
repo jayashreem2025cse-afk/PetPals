@@ -1,0 +1,29 @@
+const mongoose = require('mongoose');
+
+let petSchema = mongoose.Schema({
+  ownerEmail:{
+    type: String,
+    required: [true, 'owner email is required']
+  },
+  name:{
+    type: String,
+    required: [true, 'pet name is required']
+  },
+  species:{
+    type: String,
+    required: [true, 'species is required']
+  },
+  breed:{
+    type: String
+  },
+  age:{
+    type: Number
+  },
+  gender:{
+    type: String
+  }
+}, { timestamps: true });
+
+let petModel = mongoose.model('pets', petSchema);
+
+module.exports = petModel;
